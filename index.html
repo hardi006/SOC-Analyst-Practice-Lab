@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Investigate a suspicious sign-in and a mailbox rule in this 15-minute SOC analyst practice lab. Review nine simulated records, check your answers and write a handoff."><title>The second sign-in • SOC analyst practice lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#10253a;font:16px/1.5 system-ui,sans-serif}main,header>div,footer{width:min(1320px,92%);margin:auto}header{background:#0b2033;color:white;padding:26px 0 32px}header p{margin:6px 0 0;color:#cfdee6;max-width:790px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5vw,62px);line-height:1.1;letter-spacing:-.05em;margin:22px 0 12px}h2{font-size:23px;letter-spacing:-.03em}h3{font-size:17px}code,.eyebrow,time,.id{font-family:ui-monospace,Consolas,monospace}.eyebrow{font-size:13px;letter-spacing:.055em;font-weight:bold;color:#97f2c2;text-transform:uppercase}.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tag{color:#ffc272}main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr);align-items:start;gap:22px;margin:24px auto}section,aside{background:white;border:1px solid #cedad7;border-radius:14px;min-width:0;overflow:hidden}.pad{padding:22px}button,input,select,textarea{font:inherit;border:1px solid #a9bcb9;border-radius:7px;background:white;color:inherit;padding:9px 12px}button,select{cursor:pointer}button{font-size:14px;font-weight:650}button:hover{background:#e4f7ed;border-color:#006657}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #127fd4;outline-offset:2px}.solid{background:#006752;border-color:#006752;color:white}.solid:hover{background:#014938}.filters{margin:18px 0 12px;display:flex;gap:8px;flex-wrap:wrap}.filters input{width:50%;flex:1 1 160px;min-width:0}.filters select{max-width:100%}.small,footer{font-size:14px;color:#526678}.small{margin-top:5px}.event{display:grid;grid-template-columns:68px 1fr auto;gap:14px;padding:18px 22px;border-top:1px solid #dce6e2;align-items:start}.event p{font-size:15px;margin-top:4px;overflow-wrap:anywhere}.event time{display:block;color:#566977;font-size:14px}.id{font-weight:bold;color:#006752}.event strong{display:block}.pin{padding:6px 10px;min-width:58px}.selected{background:#f1fbf6}.selected .pin{background:#c2f6d8;color:#004b3d;border-color:#6eb395}.meta{font-size:12px;font-weight:700;color:#526678;letter-spacing:.055em;text-transform:uppercase}.tabs{display:flex;background:#f7faf8;border-bottom:1px solid #cedad7}.tabs button{border:0;border-radius:0;background:transparent;flex:1;padding:16px 4px;border-bottom:3px solid transparent}.tabs [aria-pressed=true]{border-bottom-color:#006752;background:white;color:#006752}.pinbar{background:#e5f4ec;color:#0e594c;padding:13px 22px;font-size:14px;font-weight:650;overflow-wrap:anywhere}fieldset{border:0;padding:0;margin:22px 0;min-width:0}legend{padding:0;font-weight:700}fieldset label{display:flex;gap:8px;align-items:baseline;margin:7px 0;cursor:pointer;font-size:15px}input[type=radio]{accent-color:#006752;flex-shrink:0}textarea{display:block;width:100%;resize:vertical;margin:6px 0 16px;min-height:100px;font-size:15px}textarea::placeholder{color:#657882}#ticket label{font-weight:700}#ticket p{margin:8px 0 18px}.why:not(:empty),#model{font-size:15px;padding:12px;background:#e5f4ec;border-left:3px solid #006752;margin:10px 0}.why.incorrect{background:#fff3e0;border-color:#bd6600}#result{font-weight:700;margin:12px 0}summary{cursor:pointer;font-weight:700}details{margin:18px 0 0}footer{padding-bottom:32px}a{color:#036855}progress{width:100%;accent-color:#006752;height:9px}#model p{margin:10px 0}.full{width:100%}.empty{padding:24px;border-top:1px solid #cedad7}button[disabled]{opacity:.5;cursor:default}
+@media(max-width:880px){main{grid-template-columns:1fr}.pad{padding:18px}.event{padding:16px;gap:9px;grid-template-columns:50px 1fr auto}.pin{font-size:13px;min-width:44px;padding:6px}.pinbar{padding:12px 16px}.event strong{font-size:15px}.event p{font-size:14px}header .eyebrow{font-size:12px}}
+body{background:#eff4f5}
+header{padding:22px 0 28px;background:#0b2033}header .eyebrow{border-bottom:1px solid #345061;padding-bottom:18px}.brief{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:24px}
+h1{margin:20px 0 12px;font-size:clamp(36px,4.4vw,62px)}header p{font-size:1.06rem;max-width:690px}header b{color:#fff}.brief nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin:20px 0 0}.brief a{color:#d7f8fa;text-underline-offset:4px;font-weight:600;font-size:15px}.brief .start{background:#97f2c2;color:#0a2d32;text-decoration:none;padding:10px 18px;border-radius:7px}.brief .start:hover{background:#c4ffde}.brief svg{width:100%;max-width:500px;justify-self:end;margin-top:18px}section,aside{box-shadow:0 3px 10px #12253505}.event p,fieldset label,.event .id{font-size:1rem}.event .id{letter-spacing:.02em}.event time{margin-top:4px}fieldset label{cursor:pointer;padding:4px 6px;border-radius:6px}fieldset label:hover{background:#f4faf7}fieldset label:has(:checked){background:#e4f8f0}input[type=radio]{width:16px;height:16px;margin:0 4px 0 0;position:relative;top:2px}.filters select{appearance:none;padding-right:36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2310253a' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 12px center}
+details li{margin:8px 0}details ol{padding-left:22px}.guide{padding:12px 15px;background:#edf8f3;border-radius:6px}summary{color:#005843}.guide p{font-size:1rem}.meta{font-size:13px}.event strong{font-size:1.06rem}.pin{min-height:38px}.event{grid-template-columns:58px minmax(0,1fr) auto}#desk,#evidence{scroll-margin-top:15px}
+@media(max-width:880px){.brief{display:block}.brief svg{display:none}.brief nav{gap:15px}.event{grid-template-columns:45px minmax(0,1fr) auto;gap:10px;padding:16px 13px}.event time{font-size:14px}.event .meta{font-size:12px}.pin{font-size:14px}.event strong{font-size:1rem}header p{font-size:1rem}header .eyebrow{font-size:13px;gap:5px}footer{padding-bottom:20px}}
+</style></head>
+<body>
+<header><div><div class="flex eyebrow"><span>▥ &nbsp; SOC analyst practice lab &nbsp; / &nbsp; Case 01</span><span class="tag">Beginner · 15 min · Simulated data</span></div>
+<div class="brief"><div><h1>The second sign-in</h1><p>At 09:16 UTC, a new email forwarding rule triggers an alert for Finance account <b>a.rao</b>. The owner usually works on <b>FIN-07</b>. Company policy requires approval for external forwarding.</p>
+<nav><a href="#evidence" class="start" id="begin">Start here</a><a href="#desk">Questions</a><a href="SOC-Analyst-Practice-Lab.pdf" download>Case PDF</a></nav></div>
+<svg role="img" aria-label="Sign-in timeline. Session S14 began at 08:54. Session S92 began at 09:10. The alert arrived at 09:16 UTC." viewBox="0 0 450 202" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".9" fill="#29475d"/></pattern></defs>
+<rect width="450" height="202" rx="10" fill="url(#dots)"/>
+<g font-size="14" font-family="monospace" fill="#cee5ee"><text x="15" y="24">SIGN-IN TIMELINE  /  UTC</text>
+<path d="M80 75H410M80 144H410" stroke="#547385" stroke-width="1.5"/><path d="M80 75H410" stroke="#97f2c2" stroke-width="2.5"/><path d="M320 144H410" stroke="#ffc272" stroke-width="2.5"/>
+<g fill="#97f2c2"><text x="16" y="81" font-size="17">S14</text><text x="60" y="55">08:54</text><circle cx="80" cy="75" r="7"/></g>
+<g fill="#ffc272"><text x="16" y="150" font-size="17">S92</text><text x="299" y="124">09:10</text><circle cx="320" cy="144" r="7"/></g>
+<path d="M410 38V166" stroke="#fff" stroke-dasharray="4 4"/><text x="388" y="24">Alert</text><text x="389" y="188">09:16</text>
+</g></svg></div></div></header>
+<main>
+<section id="evidence"><div class="pad"><div class="flex"><h2>Event log</h2><span class="meta">12 Jun 2026 · UTC</span></div>
+<div class="filters"><input type="search" id="query" placeholder="Search a session, IP or event" aria-label="Search events"><select id="filter" aria-label="Event source"><option>All sources</option><option>Identity</option><option>Mailbox</option><option>Policy</option><option>Mail trace</option><option>Callback</option><option>Pinned only</option></select><button id="clear">Clear filters</button></div>
+<div class="flex"><span class="small" id="count" aria-live="polite"></span><button id="csv">Export filtered CSV</button></div>
+<details id="guide" class="guide"><summary>How to investigate your first alert</summary>
+<ol><li><b>Compare E01 and E03.</b> Both sign-ins succeeded. Which device does the owner normally use?</li><li><b>Follow the session.</b> Find the rule in E05. Type its session ID in the search box to find the matching sign-in. Pin both records, then clear the filters.</li><li><b>Check the outcome.</b> Read E07, E08 and E09. Did the external copy arrive? Does the owner recognize the change?</li><li><b>Make a decision.</b> Answer the <a href="#desk">six triage questions</a>. In Handoff, write what happened and what the next analyst should check.</li></ol>
+<p class="small">A session ID connects a successful sign-in to later actions. A rule ID identifies a mailbox setting. A message ID identifies one email. A dash means no session was recorded. Compare the destination and delivery result for each message. All times use UTC.</p></details></div>
+<div id="events"></div></section>
+<aside id="desk"><div id="pinned" class="pinbar" aria-live="polite">No evidence pinned</div>
+<div class="tabs"><button id="triageTab" aria-pressed="true" aria-controls="triage">1 &nbsp; Triage</button><button id="ticketTab" aria-pressed="false" aria-controls="ticket">2 &nbsp; Handoff</button></div>
+<div class="pad" id="triage"><div class="flex"><h2>Investigate</h2><span class="meta" id="answered"></span></div><progress id="meter" value="0" max="6" aria-label="Answers completed"></progress>
+<p class="small">Choose one answer per question. You can draft a handoff before revealing the answers.</p>
+<form id="quiz"></form><button class="solid full" id="check">Check answers</button><p id="result" role="status"></p><button class="full" id="next">Write handoff</button></div>
+<div class="pad" id="ticket" hidden><h2>Incident handoff</h2><p class="small">Write a note for the next analyst. Your pinned records are included in the download. Use only the fictional case details.</p>
+<label for="decision">Decision</label><textarea id="decision" placeholder="Escalate or close? Include account, confidence and priority."></textarea>
+<label for="timeline">Evidence</label><textarea id="timeline" placeholder="Cite event IDs and times for the sign-in, rule and owner’s statement."></textarea>
+<label for="impact">Impact</label><textarea id="impact" placeholder="What is known about M41 and M42? What is still unknown?"></textarea>
+<label for="action">Next steps</label><textarea id="action" placeholder="Request containment and identify the next records to check."></textarea>
+<button class="solid full" id="save">Download handoff (.txt)</button>
+<details><summary>Compare with a sample handoff</summary><div id="model"><p><b>High priority.</b> Escalate likely compromise of a.rao. The full scope is unknown.</p><p>S92 signed in at 09:10 UTC (E03) and created R7 at 09:14 (E05). E06 shows no approval. The owner denied both at 09:23 (E09).</p><p>The gateway blocked M41 (E07). M42 stayed internal (E08). No external delivery is confirmed in this sample.</p><p>Preserve the audit records and rule details. Ask authorized responders to revoke sessions and disable R7. Review earlier message traces and mailbox access.</p></div></details>
+</div></aside></main>
+<footer class="flex"><span>Your answers stay in this tab. Download your work before reloading. &nbsp; <a href="https://learn.microsoft.com/en-us/defender-xdr/alert-grading-playbook-inbox-forwarding-rules" target="_blank" rel="noopener noreferrer">Microsoft Learn reference</a></span><button id="reset">Restart case</button></footer>
+<script>
+const $=id=>document.getElementById(id)
+$('begin').onclick=()=>{$('guide').open=true}
+const rows=[
+['E01','08:54','Identity','S14','Successful sign-in','Managed device FIN-07 connects from office IP 192.0.2.10.'],
+['E02','09:08','Identity','—','Failed sign-in','Unknown device at 203.0.113.42. No session issued.'],
+['E03','09:10','Identity','S92','Successful sign-in','Unknown device at 203.0.113.42.'],
+['E04','09:12','Mailbox','S14','Message opened','The user opens a message in the Finance inbox on FIN-07.'],
+['E05','09:14','Mailbox','S92','Rule R7 created','Forward messages with “invoice” in the subject to copy@relay.example, an external address.'],
+['E06','09:16','Policy','—','Forwarding alert','No approved exception exists for this mailbox or destination.'],
+['E07','09:17','Mail trace','—','M41 · Blocked','R7 attempts to forward “Invoice 441” to copy@relay.example. The mail gateway blocks the copy.'],
+['E08','09:18','Mail trace','—','M42 · Delivered','“Team rota” reaches ops@corp.example, an internal address. No rule ran.'],
+['E09','09:23','Callback','—','Owner reached on verified number','The owner confirms using FIN-07 and denies both the 09:10 sign-in and the new rule.']]
+const questions=[
+['Which session created the forwarding rule?',['S14','S92','No session is recorded'],1,'E05 identifies S92 as the session that created R7. E03 is its sign-in.'],
+['How long after that successful sign-in was R7 created?',['2 minutes','6 minutes','4 minutes'],2,'E03 is at 09:10 and E05 is at 09:14. The failed attempt did not start a session.'],
+['What most strongly challenges a legitimate explanation?',['The verified owner denies both actions','One sign-in failed','The device is unknown'],0,'E09 disputes the actions directly. An unfamiliar device or a failed sign-in alone can have a routine explanation.'],
+['What do the delivery logs establish?',['An invoice reached an external mailbox','No mail could have left at any time','M41 was blocked and M42 stayed internal'],2,'E07 and E08 describe different messages. Earlier or other deliveries are still unknown.'],
+['What decision fits this evidence?',['Close because the copy was blocked','Escalate likely account compromise','Confirm a data leak'],1,'E03, E05, E06 and E09 support escalation. A blocked copy does not resolve unauthorized access.'],
+['Which records would best clarify earlier external delivery?',['Message traces for this mailbox and destination','A device inventory alone','Only the failed sign-in'],0,'Review historical recipients and delivery outcomes. Check mailbox access separately to assess what was read.']]
+const pins=new Set(),answers=Array(questions.length).fill(null)
+let score=null
+function filtered(){let term=$('query').value.trim().toLowerCase(),src=$('filter').value
+return rows.filter(r=>(src==='All sources'||src===r[2]||(src==='Pinned only'&&pins.has(r[0])))&&('a.rao '+r.join(' ')).toLowerCase().includes(term))}
+function render(){
+ const list=filtered()
+ $('count').textContent=list.length+' of '+rows.length+' events'
+ $('pinned').textContent=pins.size?'Pinned evidence · '+[...pins].sort().join(' · '):'No evidence pinned'
+ $('csv').disabled=!list.length
+ $('events').innerHTML=list.map(([id,time,source,session,title,desc])=>{
+ let on=pins.has(id)
+ return `<article class="event ${on?'selected':''}"><div><span class="id">${id}</span><time>${time}</time></div><div><div class="meta">${source}${session==='—'?'':' · '+session}</div><strong>${title}</strong><p>${desc}</p></div><button class="pin" id="pin${id}" data-id="${id}" aria-label="Pin ${id}" aria-pressed="${on}">${on?'Unpin':'Pin'}</button></article>`}).join('')||'<p class="empty">No matching events. Clear filters to see all records.</p>'
+}
+$('events').onclick=e=>{const id=e.target.dataset.id;if(!id)return;pins.has(id)?pins.delete(id):pins.add(id);render();($('pin'+id)||$('filter')).focus({preventScroll:true})}
+$('query').oninput=$('filter').onchange=render
+$('clear').onclick=()=>{$('query').value='';$('filter').value='All sources';render()}
+$('quiz').innerHTML=questions.map(([q,opts],i)=>`<fieldset><legend>${i+1}. ${q}</legend>${opts.map((o,k)=>`<label><input type="radio" name="q${i}" value="${k}"><span>${o}</span></label>`).join('')}<div class="why" id="why${i}"></div></fieldset>`).join('')
+function progress(){let n=answers.filter(x=>x!==null).length;$('answered').textContent=n+' / 6 answered';$('meter').value=n}
+$('quiz').onchange=e=>{answers[Number(e.target.name.slice(1))]=Number(e.target.value);progress();score=null;$('result').textContent='';questions.forEach((_,i)=>$('why'+i).textContent='')}
+function grade(){if(answers.includes(null)){$('result').textContent='Please answer question '+(answers.indexOf(null)+1)+' first.';return}
+score=0;questions.forEach((q,i)=>{let ok=answers[i]===q[2];if(ok)score++;let el=$('why'+i);el.className='why'+(ok?'':' incorrect');el.textContent=(ok?'Correct. ':'Review. ')+q[3]})
+$('result').textContent=score+' / 6 correct. '+(score===6?'Ready for the handoff.':'Review the explanations above and try again.')}
+$('check').onclick=grade
+function tab(ticket){$('ticket').hidden=!ticket;$('triage').hidden=ticket;$('ticketTab').setAttribute('aria-pressed',String(ticket));$('triageTab').setAttribute('aria-pressed',String(!ticket));$('desk').scrollIntoView({block:'start'})}
+$('triageTab').onclick=()=>tab(false);$('ticketTab').onclick=$('next').onclick=()=>tab(true)
+function download(name,s,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:type+';charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function csv(){return [['Event','UTC','Source','Session','Action','Details','Account','Date'],...filtered().map(r=>[...r,'a.rao','2026-06-12'])].map(r=>r.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n')}
+$('csv').onclick=()=>download('SOC-01-events.csv','\ufeff'+csv(),'text/csv')
+function handoff(){return ['SOC PRACTICE LAB 01 | SIMULATION | 12 JUN 2026 UTC | a.rao','Triage score: '+(score===null?'ungraded':score+'/6'),...['decision','timeline','impact','action'].map((k,i)=>['DECISION','EVIDENCE','IMPACT','NEXT STEPS'][i]+'\n'+($(k).value.trim()||'[open]')),'PINNED EVENTS\n'+(rows.filter(r=>pins.has(r[0])).map(r=>r.join(' | ')).join('\n')||'None')].join('\n\n')}
+$('save').onclick=()=>download('SOC-01-handoff.txt',handoff(),'text/plain')
+$('reset').onclick=()=>{if(confirm('Clear your selections, pinned evidence and handoff?')){document.querySelectorAll('textarea,input').forEach(el=>{if(el.type==='radio')el.checked=false;else el.value=''});$('filter').selectedIndex=0;location.reload()}}
+render();progress()
+</script></body></html>
